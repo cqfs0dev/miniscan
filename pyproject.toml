@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "miniscan"
+version = "0.1.0"
+description = "Scanner de reconnaissance educatif (usage autorise uniquement)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Ethan (stage CIEL)" }]
+dependencies = ["requests", "dnspython", "mmh3", "pyyaml"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "responses", "ruff", "mypy"]
+
+[project.scripts]
+miniscan = "miniscan.cli:main"
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true

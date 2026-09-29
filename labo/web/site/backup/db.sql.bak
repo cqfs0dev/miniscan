@@ -1,0 +1,4 @@
+-- Fichier de sauvegarde LEURRE pour l'entrainement a l'enumeration.
+-- Aucune donnee reelle. Sert uniquement a etre "decouvert" (module 13).
+-- Rappel : trouver un fichier ne donne pas le droit de l'exploiter (voir module 00).
+SELECT 'labo' AS environnement;

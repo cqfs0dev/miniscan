@@ -1,0 +1,15 @@
+$TTL 3600
+@   IN SOA ns1.labo.test. admin.labo.test. (
+        2024010101 ; serial
+        3600       ; refresh
+        600        ; retry
+        86400      ; expire
+        3600 )     ; minimum
+@       IN NS  ns1.labo.test.
+ns1     IN A   172.28.0.10
+www     IN A   172.28.0.20
+api     IN A   172.28.0.20
+staging IN A   172.28.0.20
+dev     IN A   172.28.0.21
+admin   IN A   172.28.0.21
+vpn     IN A   172.28.0.22

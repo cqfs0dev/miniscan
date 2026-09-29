@@ -1,0 +1,14 @@
+# detect/templates/exposed-git.yaml
+# Exemple de template de DETECTION (facon nuclei). Detection seule : on constate une
+# exposition, on n'exploite rien. Voir module 15 pour le moteur qui charge ces templates.
+id: exposed-git
+info:
+  name: "Repertoire .git expose"
+  severity: info          # niveau informatif : detection, pas exploitation
+request:
+  method: GET
+  path: "/.git/HEAD"
+matchers:
+  status: [200]
+  words: ["ref:"]         # le fichier HEAD d'un depot git commence souvent par "ref:"
+  condition: and

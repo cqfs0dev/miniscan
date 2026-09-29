@@ -1,0 +1,68 @@
+# Environnement de labo ISOLE pour le cours "Scanner offensif from scratch".
+# Aucune cible n'est publiee sur l'hote : on scanne depuis le conteneur "scanner",
+# qui est sur le meme reseau prive. Le sous-reseau est FIXE pour que la zone DNS
+# corresponde aux adresses des conteneurs.
+#
+# ATTENTION : usage pedagogique et cibles autorisees uniquement (voir DISCLAIMER.md, module 00).
+#
+# Demarrer :  docker compose -f labo/docker-compose.yml up -d --build
+# Entrer :    docker compose -f labo/docker-compose.yml exec scanner bash
+
+networks:
+  labo:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+services:
+  scanner:
+    build: ./scanner
+    container_name: labo-scanner
+    tty: true
+    working_dir: /work
+    volumes:
+      - ../:/work          # ton projet miniscan est monte ici
+    networks:
+      labo:
+        ipv4_address: 172.28.0.5
+
+  web:
+    build: ./web
+    container_name: labo-web
+    networks:
+      labo:
+        ipv4_address: 172.28.0.20
+
+  web2:
+    image: httpd:2.4-alpine    # second hote web (pour host discovery / vhosts)
+    container_name: labo-web2
+    networks:
+      labo:
+        ipv4_address: 172.28.0.21
+
+  cache:
+    image: redis:7-alpine      # service non-web : banniere sur le port 6379
+    container_name: labo-cache
+    networks:
+      labo:
+        ipv4_address: 172.28.0.30
+
+  db:
+    image: postgres:16-alpine  # autre service : port 5432
+    container_name: labo-db
+    environment:
+      POSTGRES_PASSWORD: labo  # mot de passe factice, labo uniquement
+    networks:
+      labo:
+        ipv4_address: 172.28.0.40
+
+  dns:
+    image: internetsystemsconsortium/bind9:9.20   # DNS autoritaire de labo (zone labo.test)
+    container_name: labo-dns
+    volumes:
+      - ./dns/named.conf:/etc/bind/named.conf:ro
+      - ./dns/db.labo.test:/etc/bind/db.labo.test:ro
+    networks:
+      labo:
+        ipv4_address: 172.28.0.10
