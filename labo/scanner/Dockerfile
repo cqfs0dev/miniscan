@@ -3,7 +3,7 @@ FROM python:3.12-slim
 # Outils reseau de reference et utilitaires pour COMPARER avec miniscan.
 # (ncat est fourni par nmap ; nc par netcat-openbsd)
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      nmap netcat-openbsd dnsutils curl iputils-ping net-tools traceroute git \
+      nmap netcat-openbsd dnsutils curl iputils-ping net-tools traceroute git tcpdump iproute2 openssl whois \
     && rm -rf /var/lib/apt/lists/*
 
 # Dependances Python utilisees au fil du cours.
