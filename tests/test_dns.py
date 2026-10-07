@@ -1,7 +1,7 @@
 import dns.resolver
 import pytest
 
-from miniscan.resolve import dns as dns_module
+from miniscan.resolve import dns_custom as dns_module
 
 
 class FakeResolver:

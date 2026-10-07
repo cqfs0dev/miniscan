@@ -5,7 +5,7 @@
 
 import ipaddress
 
-from miniscan.resolve.dns import resolve_a
+from miniscan.resolve.dns_custom import resolve_a
 
 # Garde-fou : au-delà de ce nombre d'adresses, on refuse d'étendre la cible.
 # Bonne pratique technique (pas de scan démesuré par erreur) ET hygiène de

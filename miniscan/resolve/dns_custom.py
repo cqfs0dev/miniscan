@@ -1,3 +1,8 @@
+# miniscan/resolve/dns.py
+# Brique : Resolveur multi-types (A/AAAA/CNAME/NS/MX/TXT) via dnspython.
+# A IMPLEMENTER - voir le module 05 du cours
+# (le squelette de code et les TODO y sont detailles ; ecris le code toi-meme).
+
 import dns.resolver
 import dns.reversename
 
@@ -21,12 +26,15 @@ def resolve_records(name: str, rtypes=RECORD_TYPES, timeout: float = 3.0) -> dic
             results[rtype] = [str(rdata) for rdata in answers]
         except dns.resolver.NoAnswer:
             # Le domaine existe mais n'a pas d'enregistrement de ce type.
+            # Ce n'est pas une erreur : c'est une absence normale.
             results[rtype] = []
         except dns.resolver.NXDOMAIN:
-            # Le nom n'existe pas DU TOUT : on arrête et on remonte une
-            # erreur claire plutôt qu'un dict de listes vides trompeur.
+            # Le nom n'existe pas DU TOUT. Inutile de continuer à tester les
+            # autres types pour ce nom : on arrête et on remonte une erreur
+            # claire plutôt que de renvoyer un résultat trompeur (un dict
+            # rempli de listes vides laisserait croire que le nom existe
+            # mais n'a simplement aucun enregistrement).
             raise ValueError(f"le domaine '{name}' n'existe pas (NXDOMAIN)")
-
     return results
 
 
@@ -56,10 +64,4 @@ def reverse(
 
 if __name__ == "__main__":
     from pprint import pprint
-
-    for domain in ("example.com", "github.com", "cloudflare.com"):
-        print(f"\n{domain}")
-        pprint(resolve_records(domain, rtypes=("A", "CNAME", "TXT")))
-
-    print("\nPTR pour 8.8.8.8")
-    pprint(reverse("8.8.8.8", nameservers=["8.8.8.8"]))
+    pprint(resolve_records("maeevick.com"))
