@@ -54,7 +54,7 @@ pip install -e ".[dev]"
 
 ## 2. Compléter et afficher les enregistrements
 
-La fonction `resolve_records` se trouve dans `miniscan/resolve/dns.py`. Elle
+La fonction `resolve_records` se trouve dans `miniscan/resolve/dns_custom.py`. Elle
 crée un résolveur dnspython, applique le délai d'attente puis interroge chaque
 type demandé. Elle renvoie un dictionnaire de listes de chaînes, par exemple
 `{"A": ["adresse"], "TXT": ["texte"]}`. Un type sans réponse donne une liste
@@ -66,14 +66,14 @@ La liste utilisée par défaut est `A`, `AAAA`, `CNAME`, `NS`, `MX`, `TXT`.
 L'exécution du module affiche `A`, `CNAME` et `TXT` pour trois domaines publics :
 
 ```bash
-python -m miniscan.resolve.dns
+python -m miniscan.resolve.dns_custom
 ```
 
 Pour choisir les domaines ou les types explicitement, lancer une courte
 commande Python depuis `/work` :
 
 ```bash
-python -c 'from pprint import pprint; from miniscan.resolve.dns import resolve_records; [ (print(name), pprint(resolve_records(name, rtypes=("A", "AAAA", "CNAME", "MX", "TXT")))) for name in ("example.com", "github.com", "cloudflare.com") ]'
+python -c 'from pprint import pprint; from miniscan.resolve.dns_custom import resolve_records; [ (print(name), pprint(resolve_records(name, rtypes=("A", "AAAA", "CNAME", "MX", "TXT")))) for name in ("example.com", "github.com", "cloudflare.com") ]'
 ```
 
 On peut aussi interroger un type précis avec `dig` :
@@ -166,7 +166,7 @@ docker compose -f labo/docker-compose.yml exec scanner getent hosts web
 ## 4. Faire une résolution inverse PTR
 
 Une résolution inverse transforme une IP en nom au moyen d'un enregistrement
-`PTR`. La fonction `reverse` de `miniscan/resolve/dns.py` construit le nom
+`PTR`. La fonction `reverse` de `miniscan/resolve/dns_custom.py` construit le nom
 inverse avec `dns.reversename.from_address`, interroge le type `PTR` et renvoie
 les noms trouvés. Si aucun PTR n'existe (`NXDOMAIN` ou `NoAnswer`), elle renvoie
 une liste vide.
@@ -175,7 +175,7 @@ Tester la fonction sur l'IP publique de Google DNS, en interrogeant directement
 son serveur DNS :
 
 ```bash
-python -c 'from miniscan.resolve.dns import reverse; print(reverse("8.8.8.8", nameservers=["8.8.8.8"]))'
+python -c 'from miniscan.resolve.dns_custom import reverse; print(reverse("8.8.8.8", nameservers=["8.8.8.8"]))'
 ```
 
 La réponse observée est `['dns.google.']`. La même vérification avec `dig` :
@@ -194,7 +194,7 @@ Le paramètre optionnel `nameservers` permet de choisir ce serveur. Sans lui,
 dnspython utilise la configuration DNS de l'environnement :
 
 ```bash
-python -c 'from miniscan.resolve.dns import reverse; print(reverse("8.8.8.8"))'
+python -c 'from miniscan.resolve.dns_custom import reverse; print(reverse("8.8.8.8"))'
 ```
 
 ## 5. Exécuter les tests automatisés
@@ -230,7 +230,7 @@ Ces tests vérifient :
 Vérifier également le formatage et les erreurs courantes :
 
 ```bash
-ruff check miniscan/resolve/dns.py net/targets.py tests/test_dns.py tests/test_targets.py
+ruff check miniscan/resolve/dns_custom.py net/targets.py tests/test_dns.py tests/test_targets.py
 git diff --check
 ```
 
@@ -239,7 +239,7 @@ n'affiche rien lorsqu'il n'y a pas d'erreur d'espacement.
 
 ## 6. Récapitulatif des fichiers modifiés pour l'exercice
 
-- `miniscan/resolve/dns.py` : résolution multi-types, raccourci IPv4,
+- `miniscan/resolve/dns_custom.py` : résolution multi-types, raccourci IPv4,
   résolution PTR et démonstration des requêtes publiques.
 - `net/targets.py` : résolution des noms d'hôte par DNS avec garde-fou de
   taille, sans changer le traitement des IP/CIDR.

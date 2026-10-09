@@ -3,7 +3,7 @@
 ## Objectif de la séance
 
 Mettre en pratique HTTP et TLS dans le réseau isolé du labo, puis compléter la
-brique `miniscan/http/` avec :
+brique `miniscan/http_custom/` avec :
 
 1. une requête `HEAD` HTTP/1.0 envoyée directement sur une socket TCP ;
 2. un client HTTP utilisant `requests`, qui conserve les redirections visibles
@@ -54,7 +54,7 @@ un accès réseau HTTPS depuis le conteneur.
 
 ## Modifications du code
 
-### `miniscan/http/raw.py`
+### `miniscan/http_custom/raw.py`
 
 - Construit une requête `HEAD <chemin> HTTP/1.0` avec l'en-tête `Host`.
 - Envoie les octets sur une socket TCP et lit la réponse par morceaux jusqu'à
@@ -63,9 +63,9 @@ un accès réseau HTTPS depuis le conteneur.
   en-têtes HTTP.
 - Vérifie que le chemin commence par `/` et que le chemin et le nom d'hôte ne
   contiennent pas de retours ligne.
-- `python -m miniscan.http.raw` lance la démonstration sur `web`.
+- `python -m miniscan.http_custom.raw` lance la démonstration sur `web`.
 
-### `miniscan/http/client.py`
+### `miniscan/http_custom/client.py`
 
 - `probe_http(url, method="HEAD", timeout=5.0)` effectue une requête identifiable
   avec `User-Agent: miniscan/0.1 (labo pedagogique)`.
@@ -79,7 +79,7 @@ un accès réseau HTTPS depuis le conteneur.
 - `get_certificate_sans(url)` vérifie le certificat TLS et renvoie ses SAN DNS.
   L'URL doit être en HTTPS ; les erreurs de connexion/certificat sont
   propagées explicitement.
-- `python -m miniscan.http.client` affiche la sonde structurée de `http://web/`.
+- `python -m miniscan.http_custom.client` affiche la sonde structurée de `http://web/`.
 
 ### `tests/test_http.py`
 
@@ -122,7 +122,7 @@ La vérification Ruff des deux modules HTTP et du fichier de tests passe
 
 ## Fichiers concernés
 
-- Modifiés : `miniscan/http/raw.py`, `miniscan/http/client.py`.
+- Modifiés : `miniscan/http_custom/raw.py`, `miniscan/http_custom/client.py`.
 - Ajoutés : `tests/test_http.py`,
   `RESUME-HTTP-2026-10-06.md`,
   `RESUME-HTTP-COMMANDES-2026-10-06.md`.

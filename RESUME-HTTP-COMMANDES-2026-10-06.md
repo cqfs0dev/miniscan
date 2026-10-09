@@ -2,7 +2,7 @@
 
 Ce journal donne les commandes à exécuter dans l'ordre, les changements
 apportés et les résultats attendus ou observés. Le code source est dans
-`miniscan/http/`, et l'environnement de démonstration est le réseau privé de
+`miniscan/http_custom/`, et l'environnement de démonstration est le réseau privé de
 `labo/docker-compose.yml`.
 
 ## A. Ouvrir et démarrer le labo
@@ -129,7 +129,7 @@ réessayer depuis un réseau autorisant les connexions HTTPS sortantes.
 La fonction Python qui collecte les seuls SAN DNS est testable avec :
 
 ```bash
-python -c 'from miniscan.http.client import get_certificate_sans; print(get_certificate_sans("https://example.com/"))'
+python -c 'from miniscan.http_custom.client import get_certificate_sans; print(get_certificate_sans("https://example.com/"))'
 ```
 
 Elle vérifie le certificat avec les autorités de confiance configurées sur le
@@ -140,7 +140,7 @@ d'être transformée en liste vide.
 
 ### Client socket brut
 
-Le fichier `miniscan/http/raw.py` prépare une requête textuelle HTTP/1.0 :
+Le fichier `miniscan/http_custom/raw.py` prépare une requête textuelle HTTP/1.0 :
 
 ```text
 HEAD / HTTP/1.0
@@ -153,7 +153,7 @@ accumule les blocs reçus jusqu'à fermeture du serveur, puis décode la répons
 en ISO-8859-1. Pour l'exécuter :
 
 ```bash
-python -m miniscan.http.raw
+python -m miniscan.http_custom.raw
 ```
 
 La sortie attendue inclut la ligne `HTTP/1.1 200 OK` et les en-têtes envoyés
@@ -162,7 +162,7 @@ retours à la ligne dans le chemin ou dans le nom d'hôte.
 
 ### Client structuré avec `requests`
 
-Le fichier `miniscan/http/client.py` contient `probe_http`. Il envoie une
+Le fichier `miniscan/http_custom/client.py` contient `probe_http`. Il envoie une
 requête `HEAD` par défaut avec un `User-Agent` qui identifie miniscan et ne
 suit pas automatiquement les redirections. Il ne garde que les en-têtes
 `Server`, `X-Powered-By`, `Content-Type`, `Location` et `Set-Cookie`.
@@ -170,7 +170,7 @@ suit pas automatiquement les redirections. Il ne garde que les en-têtes
 Exécuter sa démonstration :
 
 ```bash
-python -m miniscan.http.client
+python -m miniscan.http_custom.client
 ```
 
 Résultat observé :
@@ -197,7 +197,7 @@ son statut `3xx` et son en-tête `Location`.
 trois chemins demandés :
 
 ```bash
-python -c 'from miniscan.http.client import get_status; print(get_status("http://web/"), get_status("http://web/admin/"), get_status("http://web/inexistant"))'
+python -c 'from miniscan.http_custom.client import get_status; print(get_status("http://web/"), get_status("http://web/admin/"), get_status("http://web/inexistant"))'
 ```
 
 Résultat observé :
@@ -240,7 +240,7 @@ ainsi que les statuts `200` sur `/admin/` et `404` sur `/inexistant`.
 Vérifier le style et les espaces du patch :
 
 ```bash
-ruff check miniscan/http/raw.py miniscan/http/client.py tests/test_http.py
+ruff check miniscan/http_custom/raw.py miniscan/http_custom/client.py tests/test_http.py
 git diff --check
 ```
 
@@ -249,10 +249,10 @@ problème.
 
 ## H. Modifications réalisées pendant la séance
 
-1. `miniscan/http/raw.py` : remplacement du squelette incomplet par la requête
+1. `miniscan/http_custom/raw.py` : remplacement du squelette incomplet par la requête
    HEAD socket, la lecture en boucle, le décodage et des gardes sur les champs
    de requête ; ajout d'une démonstration exécutable par module.
-2. `miniscan/http/client.py` : ajout de la sonde `requests`, de la sélection
+2. `miniscan/http_custom/client.py` : ajout de la sonde `requests`, de la sélection
    d'en-têtes, de résultats d'erreur explicites, de `get_status` et de
    l'extraction des SAN DNS avec SNI.
 3. `tests/test_http.py` : ajout de tests unitaires sans réseau et d'un test

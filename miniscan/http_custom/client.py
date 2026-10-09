@@ -81,4 +81,8 @@ def get_certificate_sans(url: str, timeout: float = 5.0) -> list[str]:
 if __name__ == "__main__":
     from pprint import pprint
 
-    pprint(probe_http("http://web/"))
+    pprint(probe_http("https://maeevick.com/"))
+    pprint(probe_http("https://www.maeevick.com/"))
+    pprint(probe_http("https://app.maeevick.com/"))
+    pprint(probe_http("https://maeevick.github.io/"))
+    pprint(probe_http("http://www.maeevick.com/"))
