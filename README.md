@@ -35,6 +35,13 @@ pip install -e ".[dev]"
   [guide des commandes HTTP](./RESUME-HTTP-COMMANDES-2026-10-06.md).
 - [Résumé de reconnaissance passive du 9 octobre](./RESUME-RECON-PASSIVE-2026-10-09.md)
   et [guide des commandes passives](./RESUME-RECON-COMMANDES-2026-10-09.md).
+- [Résumé de découverte d'hôtes du 12 octobre](./RESUME-DISCOVERY-2026-10-12.md)
+  et [guide des commandes du TP](./RESUME-DISCOVERY-COMMANDES-2026-10-12.md).
+- [Résumé du scan de ports du 13 octobre](./RESUME-SCAN-2026-10-13.md) et
+  [guide des commandes](./RESUME-SCAN-COMMANDES-2026-10-13.md).
+- [Démonstration miniscan — découverte d'hôtes](./DEMO%20mini%20scan.md) :
+  scénario complet, commandes et résultats constatés, complété par le scan de
+  ports.
 
 ## Utilisation et statut
 

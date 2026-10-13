@@ -12,6 +12,8 @@ comptes rendus disponibles.
 | 5 octobre 2026 | DNS — module 05 | Résolution de types DNS, expansion de `web`, PTR et tests simulés | [Exercices DNS](./EXERCICE-DNS.md) |
 | 6 octobre 2026 | HTTP/TLS — module 06 | Client socket brut, client structuré, statuts HTTP et certificat TLS | [Résumé HTTP](./RESUME-HTTP-2026-10-06.md) |
 | 9 octobre 2026 | Reconnaissance passive — module 07 | WHOIS, Certificate Transparency, DNS croisé, Shodan et tests mockés | [Résumé de reconnaissance passive](./RESUME-RECON-PASSIVE-2026-10-09.md) |
+| 12 octobre 2026 | Découverte d'hôtes — module 08 | TCP ping, statut de port, mode forcé et découverte sur petite plage | [Résumé discovery](./RESUME-DISCOVERY-2026-10-12.md) |
+| 13 octobre 2026 | Scan de ports — module 09 | Scan TCP connect séquentiel, états de ports, plages et tests simulés | [Résumé du scan](./RESUME-SCAN-2026-10-13.md) |
 
 ## Progression pédagogique sur deux semaines
 
@@ -77,3 +79,38 @@ simulées afin de rester reproductibles sans dépendre d'Internet.
 Les documents disponibles consignent trois séances datées, et non chaque jour
 des deux semaines. Ajouter une entrée datée seulement lorsqu'une séance et son
 travail peuvent être confirmés.
+
+### 12 octobre — découverte d'hôtes
+
+- **Objectif :** détecter les hôtes qui répondent avant d'entreprendre une
+  énumération de ports, avec un TCP ping sans privilèges.
+- **Travail réalisé :** implémentation d'une sonde TCP avec les états `OPEN`,
+  `CLOSED` et `FILTERED`, filtrage `discover`, option `force=True` analogue à
+  `-Pn`, tests unitaires simulés et test labo opt-in.
+- **Pourquoi un RST suffit :** un refus TCP vient d'une pile réseau qui a reçu
+  la tentative ; le port est fermé, mais la réponse prouve que l'hôte est
+  joignable. En revanche, le silence ne prouve pas qu'il est absent, car un
+  pare-feu peut filtrer les sondes.
+- **Limite :** les sondes de découverte sont du trafic actif ; exécuter les
+  validations d'intégration uniquement dans le réseau privé du labo.
+- **Détail :** [résumé discovery](./RESUME-DISCOVERY-2026-10-12.md) et
+  [commandes du TP](./RESUME-DISCOVERY-COMMANDES-2026-10-12.md).
+- **Démo :** [DEMO mini scan](./DEMO%20mini%20scan.md) contient le déroulé
+  intégral et les résultats réels obtenus dans le labo.
+
+### 13 octobre — scan de ports
+
+- **Objectif :** inventorier les états de ports TCP sur des hôtes autorisés,
+  après une étape de découverte d'hôtes.
+- **Travail réalisé :** implémentation de `ScanResult`, scan TCP connect
+  séquentiel, ordre randomisé configurable et validation de ports simples ou
+  de plages telles que `1-1000`.
+- **Validation :** les tests simulent les réponses TCP et couvrent le parsing,
+  l'ordre du scan, les états et le filtrage préalable par `discover`. Les
+  commandes d'intégration restent limitées au réseau Docker du labo.
+- **Limites :** le scan connect termine l'établissement de connexion et peut
+  être journalisé par le service ; `FILTERED` indique qu'aucune réponse
+  concluante n'a été reçue avant expiration du délai, pas que le port est
+  nécessairement fermé.
+- **Détail :** [résumé du scan](./RESUME-SCAN-2026-10-13.md) et
+  [commandes de validation](./RESUME-SCAN-COMMANDES-2026-10-13.md).
