@@ -37,6 +37,8 @@ pip install -e ".[dev]"
   et [guide des commandes passives](./RESUME-RECON-COMMANDES-2026-10-09.md).
 - [Résumé de découverte d'hôtes du 12 octobre](./RESUME-DISCOVERY-2026-10-12.md)
   et [guide des commandes du TP](./RESUME-DISCOVERY-COMMANDES-2026-10-12.md).
+- [Bilan des modules 09 et 10](./BILAN-MODULES-09-10.md) : commandes,
+  résultats de scans et tests.
 - [Résumé du scan de ports du 13 octobre](./RESUME-SCAN-2026-10-13.md) et
   [guide des commandes](./RESUME-SCAN-COMMANDES-2026-10-13.md).
 - [Résumé concurrence et performance du 14 octobre](./RESUME-SCAN-CONCURRENCE-2026-10-14.md)
