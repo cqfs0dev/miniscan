@@ -27,22 +27,24 @@ pip install -e ".[dev]"
 
 ## Carnet et comptes rendus
 
-- [Bilan des deux premières semaines](./BILAN-DEUX-SEMAINES.md) : synthèse et
+- [Bilans et résumés](./R%C3%A9sumer/) : comptes rendus des modules et
+  commandes détaillées.
+- [Bilan des deux premières semaines](./R%C3%A9sumer/BILAN-DEUX-SEMAINES.md) : synthèse et
   progression des séances actuellement documentées.
 - [Journal de bord](./JOURNAL.md) : chronologie vérifiée des séances.
 - [Exercices DNS](./EXERCICE-DNS.md).
-- [Résumé HTTP du 6 octobre](./RESUME-HTTP-2026-10-06.md) et
-  [guide des commandes HTTP](./RESUME-HTTP-COMMANDES-2026-10-06.md).
-- [Résumé de reconnaissance passive du 9 octobre](./RESUME-RECON-PASSIVE-2026-10-09.md)
-  et [guide des commandes passives](./RESUME-RECON-COMMANDES-2026-10-09.md).
-- [Résumé de découverte d'hôtes du 12 octobre](./RESUME-DISCOVERY-2026-10-12.md)
-  et [guide des commandes du TP](./RESUME-DISCOVERY-COMMANDES-2026-10-12.md).
-- [Bilan des modules 09 et 10](./BILAN-MODULES-09-10.md) : commandes,
+- [Résumé HTTP du 6 octobre](./R%C3%A9sumer/RESUME-HTTP-2026-10-06.md) et
+  [guide des commandes HTTP](./R%C3%A9sumer/RESUME-HTTP-COMMANDES-2026-10-06.md).
+- [Résumé de reconnaissance passive du 9 octobre](./R%C3%A9sumer/RESUME-RECON-PASSIVE-2026-10-09.md)
+  et [guide des commandes passives](./R%C3%A9sumer/RESUME-RECON-COMMANDES-2026-10-09.md).
+- [Résumé de découverte d'hôtes du 12 octobre](./R%C3%A9sumer/RESUME-DISCOVERY-2026-10-12.md)
+  et [guide des commandes du TP](./R%C3%A9sumer/RESUME-DISCOVERY-COMMANDES-2026-10-12.md).
+- [Bilan des modules 09 et 10](./R%C3%A9sumer/BILAN-MODULES-09-10.md) : commandes,
   résultats de scans et tests.
-- [Résumé du scan de ports du 13 octobre](./RESUME-SCAN-2026-10-13.md) et
-  [guide des commandes](./RESUME-SCAN-COMMANDES-2026-10-13.md).
-- [Résumé concurrence et performance du 14 octobre](./RESUME-SCAN-CONCURRENCE-2026-10-14.md)
-  et [guide des commandes](./RESUME-SCAN-CONCURRENCE-COMMANDES-2026-10-14.md).
+- [Résumé du scan de ports du 13 octobre](./R%C3%A9sumer/RESUME-SCAN-2026-10-13.md) et
+  [guide des commandes](./R%C3%A9sumer/RESUME-SCAN-COMMANDES-2026-10-13.md).
+- [Résumé concurrence et performance du 14 octobre](./R%C3%A9sumer/RESUME-SCAN-CONCURRENCE-2026-10-14.md)
+  et [guide des commandes](./R%C3%A9sumer/RESUME-SCAN-CONCURRENCE-COMMANDES-2026-10-14.md).
 - [Démonstration miniscan — découverte d'hôtes](./DEMO%20mini%20scan.md) :
   scénario complet, commandes et résultats constatés, complété par les scans
   séquentiel et concurrents.

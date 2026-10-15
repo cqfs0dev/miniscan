@@ -8,7 +8,7 @@ disponibles donnent trois dates certaines — 5, 6 et 9 octobre 2026. Ils ne
 permettent pas de reconstituer les activités de chaque journée de deux semaines
 complètes ; aucune séance non documentée n'est inventée ici.
 
-Pour le journal chronologique, voir [JOURNAL.md](./JOURNAL.md). Les manipulations
+Pour le journal chronologique, voir [JOURNAL.md](../JOURNAL.md). Les manipulations
 complètes sont détaillées dans les comptes rendus DNS, HTTP et reconnaissance
 passive liés ci-dessous.
 
@@ -22,7 +22,7 @@ du labo. Les cas d'absence, de nom inexistant et d'erreur du résolveur sont
 distingués ; des réponses fixes sont utilisées dans les tests pour éviter une
 dépendance au réseau.
 
-Compte rendu : [EXERCICE-DNS.md](./EXERCICE-DNS.md).
+Compte rendu : [EXERCICE-DNS.md](../EXERCICE-DNS.md).
 
 ### HTTP et TLS — 6 octobre
 
@@ -97,8 +97,8 @@ et [commandes de reconnaissance passive](./RESUME-RECON-COMMANDES-2026-10-09.md)
 
 ## Fichiers concernés
 
-- [JOURNAL.md](./JOURNAL.md) : chronologie des séances confirmées et liens.
-- [EXERCICE-DNS.md](./EXERCICE-DNS.md) : résolution DNS et PTR.
+- [JOURNAL.md](../JOURNAL.md) : chronologie des séances confirmées et liens.
+- [EXERCICE-DNS.md](../EXERCICE-DNS.md) : résolution DNS et PTR.
 - [RESUME-HTTP-2026-10-06.md](./RESUME-HTTP-2026-10-06.md) et
   [RESUME-HTTP-COMMANDES-2026-10-06.md](./RESUME-HTTP-COMMANDES-2026-10-06.md) :
   HTTP/TLS et commandes.

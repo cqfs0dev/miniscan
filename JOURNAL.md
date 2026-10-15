@@ -10,11 +10,11 @@ comptes rendus disponibles.
 | Date documentée | Étape | Travail principal | Compte rendu |
 |---|---|---|---|
 | 5 octobre 2026 | DNS — module 05 | Résolution de types DNS, expansion de `web`, PTR et tests simulés | [Exercices DNS](./EXERCICE-DNS.md) |
-| 6 octobre 2026 | HTTP/TLS — module 06 | Client socket brut, client structuré, statuts HTTP et certificat TLS | [Résumé HTTP](./RESUME-HTTP-2026-10-06.md) |
-| 9 octobre 2026 | Reconnaissance passive — module 07 | WHOIS, Certificate Transparency, DNS croisé, Shodan et tests mockés | [Résumé de reconnaissance passive](./RESUME-RECON-PASSIVE-2026-10-09.md) |
-| 12 octobre 2026 | Découverte d'hôtes — module 08 | TCP ping, statut de port, mode forcé et découverte sur petite plage | [Résumé discovery](./RESUME-DISCOVERY-2026-10-12.md) |
-| 13 octobre 2026 | Scan de ports — module 09 | Scan TCP connect séquentiel, états de ports, plages et tests simulés | [Résumé du scan](./RESUME-SCAN-2026-10-13.md) |
-| 14 octobre 2026 | Concurrence et performance — module 10 | Threads, asyncio, limitation de débit, réessais et benchmark | [Résumé performance](./RESUME-SCAN-CONCURRENCE-2026-10-14.md) |
+| 6 octobre 2026 | HTTP/TLS — module 06 | Client socket brut, client structuré, statuts HTTP et certificat TLS | [Résumé HTTP](./Résumer/RESUME-HTTP-2026-10-06.md) |
+| 9 octobre 2026 | Reconnaissance passive — module 07 | WHOIS, Certificate Transparency, DNS croisé, Shodan et tests mockés | [Résumé de reconnaissance passive](./Résumer/RESUME-RECON-PASSIVE-2026-10-09.md) |
+| 12 octobre 2026 | Découverte d'hôtes — module 08 | TCP ping, statut de port, mode forcé et découverte sur petite plage | [Résumé discovery](./Résumer/RESUME-DISCOVERY-2026-10-12.md) |
+| 13 octobre 2026 | Scan de ports — module 09 | Scan TCP connect séquentiel, états de ports, plages et tests simulés | [Résumé du scan](./Résumer/RESUME-SCAN-2026-10-13.md) |
+| 14 octobre 2026 | Concurrence et performance — module 10 | Threads, asyncio, limitation de débit, réessais et benchmark | [Résumé performance](./Résumer/RESUME-SCAN-CONCURRENCE-2026-10-14.md) |
 
 ## Progression pédagogique sur deux semaines
 
@@ -47,8 +47,8 @@ comptes rendus disponibles.
 - **À retenir :** les redirections restent visibles avec
   `allow_redirects=False` ; `Host` sélectionne un virtual host HTTP ; le
   certificat TLS est vérifié et son SNI doit correspondre au nom demandé.
-- **Détail :** [RESUME-HTTP-2026-10-06.md](./RESUME-HTTP-2026-10-06.md) et
-  [commandes HTTP](./RESUME-HTTP-COMMANDES-2026-10-06.md).
+- **Détail :** [RESUME-HTTP-2026-10-06.md](./Résumer/RESUME-HTTP-2026-10-06.md) et
+  [commandes HTTP](./Résumer/RESUME-HTTP-COMMANDES-2026-10-06.md).
 
 ### Semaine 2 — collecter des indices publiquement disponibles
 
@@ -66,8 +66,8 @@ comptes rendus disponibles.
 - **À retenir :** les données passives peuvent être obsolètes ou partielles ;
   un échec de collecte n'est pas la preuve qu'il n'existe aucun sous-domaine ;
   trouver une ressource n'autorise pas à la sonder.
-- **Détail :** [résumé passif](./RESUME-RECON-PASSIVE-2026-10-09.md) et
-  [commandes passives](./RESUME-RECON-COMMANDES-2026-10-09.md).
+- **Détail :** [résumé passif](./Résumer/RESUME-RECON-PASSIVE-2026-10-09.md) et
+  [commandes passives](./Résumer/RESUME-RECON-COMMANDES-2026-10-09.md).
 
 ## Synthèse
 
@@ -94,8 +94,8 @@ travail peuvent être confirmés.
   pare-feu peut filtrer les sondes.
 - **Limite :** les sondes de découverte sont du trafic actif ; exécuter les
   validations d'intégration uniquement dans le réseau privé du labo.
-- **Détail :** [résumé discovery](./RESUME-DISCOVERY-2026-10-12.md) et
-  [commandes du TP](./RESUME-DISCOVERY-COMMANDES-2026-10-12.md).
+- **Détail :** [résumé discovery](./Résumer/RESUME-DISCOVERY-2026-10-12.md) et
+  [commandes du TP](./Résumer/RESUME-DISCOVERY-COMMANDES-2026-10-12.md).
 - **Démo :** [DEMO mini scan](./DEMO%20mini%20scan.md) contient le déroulé
   intégral et les résultats réels obtenus dans le labo.
 
@@ -113,8 +113,8 @@ travail peuvent être confirmés.
   être journalisé par le service ; `FILTERED` indique qu'aucune réponse
   concluante n'a été reçue avant expiration du délai, pas que le port est
   nécessairement fermé.
-- **Détail :** [résumé du scan](./RESUME-SCAN-2026-10-13.md) et
-  [commandes de validation](./RESUME-SCAN-COMMANDES-2026-10-13.md).
+- **Détail :** [résumé du scan](./Résumer/RESUME-SCAN-2026-10-13.md) et
+  [commandes de validation](./Résumer/RESUME-SCAN-COMMANDES-2026-10-13.md).
 
 ### 14 octobre — concurrence et performance
 
@@ -130,5 +130,5 @@ travail peuvent être confirmés.
   débit maximal et peut donc réduire l'accélération mesurée sur une cible qui
   répond rapidement. Le GIL ne bloque pas les gains des threads durant les
   attentes réseau.
-- **Détail :** [résumé concurrence](./RESUME-SCAN-CONCURRENCE-2026-10-14.md)
-  et [guide des commandes](./RESUME-SCAN-CONCURRENCE-COMMANDES-2026-10-14.md).
+- **Détail :** [résumé concurrence](./Résumer/RESUME-SCAN-CONCURRENCE-2026-10-14.md)
+  et [guide des commandes](./Résumer/RESUME-SCAN-CONCURRENCE-COMMANDES-2026-10-14.md).

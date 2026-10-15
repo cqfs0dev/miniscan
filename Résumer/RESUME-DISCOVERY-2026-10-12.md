@@ -89,10 +89,10 @@ services prévus sont détectés et `172.28.0.250` est classée sans preuve de v
 Le scan nmap `-sn 172.28.0.0/24` a rapporté sept hôtes, en incluant la
 passerelle Docker. Les commandes ICMP et `nc` ont répondu pour `web` et `db`.
 Les résultats détaillés, notamment les sorties `/28` et `/27`, figurent dans
-[DEMO mini scan](./DEMO%20mini%20scan.md).
+[DEMO mini scan](../DEMO%20mini%20scan.md).
 
 ## Liens utiles
 
-- [Journal de progression](./JOURNAL.md)
+- [Journal de progression](../JOURNAL.md)
 - [Bilan des deux premières semaines](./BILAN-DEUX-SEMAINES.md)
 - [Guide de commandes du module 08](./RESUME-DISCOVERY-COMMANDES-2026-10-12.md)
