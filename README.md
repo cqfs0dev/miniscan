@@ -39,9 +39,11 @@ pip install -e ".[dev]"
   et [guide des commandes du TP](./RESUME-DISCOVERY-COMMANDES-2026-10-12.md).
 - [Résumé du scan de ports du 13 octobre](./RESUME-SCAN-2026-10-13.md) et
   [guide des commandes](./RESUME-SCAN-COMMANDES-2026-10-13.md).
+- [Résumé concurrence et performance du 14 octobre](./RESUME-SCAN-CONCURRENCE-2026-10-14.md)
+  et [guide des commandes](./RESUME-SCAN-CONCURRENCE-COMMANDES-2026-10-14.md).
 - [Démonstration miniscan — découverte d'hôtes](./DEMO%20mini%20scan.md) :
-  scénario complet, commandes et résultats constatés, complété par le scan de
-  ports.
+  scénario complet, commandes et résultats constatés, complété par les scans
+  séquentiel et concurrents.
 
 ## Utilisation et statut
 

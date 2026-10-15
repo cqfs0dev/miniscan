@@ -1,6 +1,6 @@
 # Démonstration miniscan — découverte d'hôtes
 
-**Date de validation : 12–13 octobre 2026**
+**Date de validation : 12–14 octobre 2026**
 **Environnement :** réseau Docker isolé `172.28.0.0/24`
 **But :** montrer la découverte d'hôtes puis un scan TCP connect avec nmap et
 les briques `miniscan.discovery` et `miniscan.scan`.
@@ -288,7 +288,55 @@ ruff check miniscan/scan/scanner.py tests/test_scanner.py tests/test_discovery.p
 Résultats observés : `26 passed, 1 skipped`, puis `12 passed` avec le test
 d'intégration activé ; Ruff indique `All checks passed!`.
 
-## 10. Fin de démonstration
+## 10. Comparer les modes concurrents — module 10
+
+Les tests unitaires des trois modes et du rate limiter sont simulés :
+
+```bash
+python3 -m pytest -q tests/test_scanner.py tests/test_scan_perf.py tests/test_discovery.py
+ruff check miniscan/scan/scanner.py miniscan/scan/perf.py miniscan/scan/benchmark.py tests/test_scanner.py tests/test_scan_perf.py
+```
+
+Lancer le benchmark sur les 1 000 ports du seul hôte web du labo :
+
+```bash
+python3 -m miniscan.scan.benchmark
+```
+
+Le tableau compare le temps, le nombre de ports ouverts et vérifie que les
+cartes d'états des modes séquentiel, threadés et asyncio sont identiques. Par
+défaut il compare les pools de 50, 200 et 1 000 workers, avec 100 sondes/s au
+maximum. Résultat observé lors d'un passage avec le pool threadé à 50 workers :
+
+| Mode | Durée observée | Ports ouverts |
+|---|---:|---:|
+| séquentiel | 10,13 s | 1 |
+| threadé (50 workers) | 10,15 s | 1 |
+| threadé (200 workers) | 10,16 s | 1 |
+| threadé (1 000 workers) | 10,28 s | 1 |
+| asyncio (100 tâches max.) | 11,67 s | 1 |
+
+Cette mesure ponctuelle n'a pas montré d'accélération : le plafond commun de
+débit limite le gain quand les ports répondent vite, et asyncio a ajouté un
+peu de coût. Les durées ne sont pas généralisables.
+
+Comparer les profils temporels nmap, toujours dans le labo :
+
+```bash
+time nmap -sT -T2 -p 1-1000 web
+time nmap -sT -T4 -p 1-1000 web
+```
+
+`T2` privilégie un rythme prudent ; `T4` réduit les délais. Sur les ports qui
+répondent immédiatement, le rate limiter peut rapprocher les durées miniscan.
+La concurrence aide surtout à recouvrir des attentes longues ; elle ne doit
+pas conduire à augmenter sans raison le débit vers la cible.
+
+Mesures observées sur `web` : `-T2` a pris 400,73 s (temps réel 6 min 40,959 s)
+et `-T4` 0,24 s (temps réel 0,337 s). Tous deux ont trouvé `80/tcp open` et
+999 ports fermés.
+
+## 11. Fin de démonstration
 
 Sortir du conteneur, puis arrêter les services depuis WSL :
 

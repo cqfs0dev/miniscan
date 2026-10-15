@@ -55,7 +55,7 @@ def test_scan_host_records_every_state_in_sequential_order(monkeypatch):
     monkeypatch.setattr(scanner.random, "shuffle", lambda ports: ports.reverse())
 
     result = scanner.scan_host(
-        "web", ports="22,80,443", timeout=0.4, randomize=False
+        "web", ports="22,80,443", timeout=0.4, randomize=False, retries=0
     )
 
     assert probes == [("web", 22, 0.4), ("web", 80, 0.4), ("web", 443, 0.4)]
@@ -74,7 +74,7 @@ def test_scan_host_randomizes_copy_of_supplied_ports(monkeypatch):
     monkeypatch.setattr(scanner, "probe_tcp", fake_probe)
     monkeypatch.setattr(scanner.random, "shuffle", lambda values: values.reverse())
 
-    scanner.scan_host("web", ports=ports)
+    scanner.scan_host("web", ports=ports, rate=1_000_000)
 
     assert probed == [443, 80, 22]
     assert ports == [22, 80, 443]
@@ -106,6 +106,7 @@ def test_scan_hosts_discovers_before_scanning_and_preserves_target_order(monkeyp
         timeout=0.25,
         randomize=False,
         force=True,
+        rate=1_000_000,
     )
 
     assert discovered == [(["web", "unreachable", "db"], 0.25, True)]

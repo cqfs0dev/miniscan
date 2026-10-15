@@ -14,6 +14,7 @@ comptes rendus disponibles.
 | 9 octobre 2026 | Reconnaissance passive — module 07 | WHOIS, Certificate Transparency, DNS croisé, Shodan et tests mockés | [Résumé de reconnaissance passive](./RESUME-RECON-PASSIVE-2026-10-09.md) |
 | 12 octobre 2026 | Découverte d'hôtes — module 08 | TCP ping, statut de port, mode forcé et découverte sur petite plage | [Résumé discovery](./RESUME-DISCOVERY-2026-10-12.md) |
 | 13 octobre 2026 | Scan de ports — module 09 | Scan TCP connect séquentiel, états de ports, plages et tests simulés | [Résumé du scan](./RESUME-SCAN-2026-10-13.md) |
+| 14 octobre 2026 | Concurrence et performance — module 10 | Threads, asyncio, limitation de débit, réessais et benchmark | [Résumé performance](./RESUME-SCAN-CONCURRENCE-2026-10-14.md) |
 
 ## Progression pédagogique sur deux semaines
 
@@ -114,3 +115,20 @@ travail peuvent être confirmés.
   nécessairement fermé.
 - **Détail :** [résumé du scan](./RESUME-SCAN-2026-10-13.md) et
   [commandes de validation](./RESUME-SCAN-COMMANDES-2026-10-13.md).
+
+### 14 octobre — concurrence et performance
+
+- **Objectif :** accélérer les sondes I/O-bound tout en bornant le nombre de
+  connexions simultanées et leur débit.
+- **Travail réalisé :** ajout des modes `sequential`, `threaded` et `async`,
+  d'un pool de threads, d'une sémaphore asyncio, d'une limite par défaut de
+  100 sondes/s et d'un réessai des ports `FILTERED`.
+- **Validation :** tests simulés pour les trois modes, le rate limiter et les
+  réessais. Les mesures comparatives sont exécutées uniquement sur les
+  services du labo Docker et documentées sans inventer de résultats.
+- **À retenir :** la limite de débit s'applique aux trois modes ; elle borne le
+  débit maximal et peut donc réduire l'accélération mesurée sur une cible qui
+  répond rapidement. Le GIL ne bloque pas les gains des threads durant les
+  attentes réseau.
+- **Détail :** [résumé concurrence](./RESUME-SCAN-CONCURRENCE-2026-10-14.md)
+  et [guide des commandes](./RESUME-SCAN-CONCURRENCE-COMMANDES-2026-10-14.md).
