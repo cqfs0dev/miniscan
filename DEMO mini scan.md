@@ -1,6 +1,6 @@
 # Démonstration miniscan — découverte d'hôtes
 
-**Date de validation : 12–14 octobre 2026**
+**Date de validation : 12–16 octobre 2026**
 **Environnement :** réseau Docker isolé `172.28.0.0/24`
 **But :** montrer la découverte d'hôtes puis un scan TCP connect avec nmap et
 les briques `miniscan.discovery` et `miniscan.scan`.
@@ -336,7 +336,132 @@ Mesures observées sur `web` : `-T2` a pris 400,73 s (temps réel 6 min 40,959 s
 et `-T4` 0,24 s (temps réel 0,337 s). Tous deux ont trouvé `80/tcp open` et
 999 ports fermés.
 
-## 11. Fin de démonstration
+## 11. Identifier les services — module 11
+
+Les commandes ci-dessous sont à exécuter depuis `/work` dans le conteneur
+`scanner`. Commencer par observer les en-têtes HTTP et interroger Redis en
+lecture seule :
+
+```bash
+curl -sI http://web/ | grep -i '^server:'
+curl -sI http://web2/ | grep -i '^server:'
+printf 'PING\r\n' | nc -w2 cache 6379
+printf 'INFO server\r\n' | nc -w2 cache 6379 | grep -i redis_version
+```
+
+Résultats observés : `Server: nginx/1.27.5`, `Server: Apache/2.4.68 (Unix)`,
+`+PONG` et `redis_version:7.4.11`. L'image scanner contient `nc` (netcat
+OpenBSD), pas `ncat`.
+
+Comparer avec la détection de services de Nmap. Les cibles sont uniquement les
+services du réseau privé du labo :
+
+```bash
+nmap -sV -p 80 web
+nmap -sV -p 80 web2
+nmap -sV -p 6379 cache
+nmap -sV -p 5432 db
+```
+
+Résultats observés : nginx `1.27.5`, Apache httpd `2.4.68`, Redis `7.4.11` et
+PostgreSQL `9.6.0 or later` selon la signature de Nmap. PostgreSQL est déjà
+présent dans le labo ; il ne fait pas partie de l'implémentation du module.
+
+Lancer l'identifieur puis le scan de démonstration intégré :
+
+```bash
+python3 -m miniscan.services.detect
+python3 -m miniscan.scan.scanner
+python3 -c 'from miniscan.scan.scanner import scan_host; r = scan_host("web", ports="22,80,443", randomize=False, identify_open_ports=True); print(r.ports); print(r.services)'
+```
+
+Extrait observé pour le scan de démonstration :
+
+```text
+web:22 closed
+web:80 open (nginx 1.27.5)
+web:81 closed
+web:443 closed
+web:8080 closed
+```
+
+L'appel explicite à `scan_host` identifie seulement le port ouvert `80` et
+retourne ses informations dans `r.services`.
+
+Lancer les tests unitaires simulés, puis l'intégration live limitée à `web`,
+`web2` et `cache` :
+
+```bash
+python3 -m pytest -q tests/test_services.py tests/test_scanner.py
+MINISCAN_SERVICES_LIVE=1 python3 -m pytest -q tests/test_services.py
+ruff check miniscan/services/detect.py miniscan/scan/scanner.py tests/test_services.py tests/test_scanner.py
+```
+
+Résultats de validation consignés : `28 passed, 1 skipped`, puis `14 passed`
+avec le test live ; Ruff affiche `All checks passed!`.
+
+## 12. Fingerprinting web — module 12
+
+Observer les en-têtes, cookies et marqueurs HTML sur les seuls sites du labo :
+
+```bash
+curl -sI http://web/
+curl -sI http://web2/
+curl -s http://web/ | grep -iE '<meta name="generator"|wp-content|_next|sites/default' || echo "aucun marqueur évident"
+curl -sI http://web/ | grep -i '^set-cookie:' || echo "pas de cookie ici"
+```
+
+Dans la configuration testée, `web` expose `X-Powered-By: Labo-CMS/1.3`,
+mais aucun cookie ou marqueur de CMS n'est présent dans son HTML. Cet indice
+ne prouve pas que le site utilise PHP.
+
+Calculer éventuellement un hash favicon façon Shodan. Le service du labo n'a
+pas de favicon personnalisé ; `None` ou un hash sans correspondance est donc
+un résultat possible. Le mini-catalogue de signatures du dépôt ne contient que
+des fixtures artificielles de test :
+
+```bash
+python -c 'from miniscan.web.fingerprint import favicon_hash; print(favicon_hash("http://web/"))'
+```
+
+Exécuter le fingerprint sur les deux hôtes :
+
+```bash
+python -m miniscan.web.fingerprint
+python -c 'from miniscan.web.fingerprint import fingerprint; print(fingerprint("http://web/"))'
+python -c 'from miniscan.web.fingerprint import fingerprint; print(fingerprint("http://web2/"))'
+```
+
+Résultats observés : `web` contient `nginx` et `web2` contient `Apache httpd`.
+Pour les deux, `generator`, `favicon` et `cdn` valent `None`.
+
+Activer l'identification des services et leur enrichissement par fingerprint
+dans le résultat d'un scan :
+
+```bash
+python -c 'from miniscan.scan.scanner import scan_host; r = scan_host("web", ports=(80,), randomize=False, retries=0, fingerprint_web=True); print(r.ports); print(r.services); print(r.web_fingerprints)'
+```
+
+La sortie attendue contient le port `80` ouvert, son service `nginx` et le
+fingerprint `{'technos': {'nginx'}, 'generator': None, 'favicon': None,
+'cdn': None}`.
+
+Valider les signaux par tests simulés, puis lancer le test live opt-in limité à
+`web` et `web2` :
+
+```bash
+python -m pytest -q tests/test_fingerprint.py tests/test_scanner.py
+MINISCAN_FINGERPRINT_LIVE=1 python -m pytest -q tests/test_fingerprint.py -k lab_web_services
+ruff check miniscan/web/fingerprint.py miniscan/scan/scanner.py tests/test_fingerprint.py tests/test_scanner.py
+mypy miniscan/web/fingerprint.py miniscan/scan/scanner.py
+```
+
+Résultats : `25 passed, 1 skipped`, `1 passed` avec le test live ; Ruff et
+mypy passent. Les trois hashes contenus dans
+`miniscan/web/favicon_signatures.json` sont des fixtures artificielles, pas
+des empreintes vérifiées de favicons de CMS.
+
+## 13. Fin de démonstration
 
 Sortir du conteneur, puis arrêter les services depuis WSL :
 

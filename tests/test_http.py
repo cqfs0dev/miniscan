@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import pytest
 import requests
 
-from miniscan.http import client, raw
+from miniscan.http_custom import client, raw
 
 
 def test_probe_http_returns_interesting_headers_without_following_redirects(monkeypatch):

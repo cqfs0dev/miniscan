@@ -15,6 +15,8 @@ comptes rendus disponibles.
 | 12 octobre 2026 | Découverte d'hôtes — module 08 | TCP ping, statut de port, mode forcé et découverte sur petite plage | [Résumé discovery](./Résumer/RESUME-DISCOVERY-2026-10-12.md) |
 | 13 octobre 2026 | Scan de ports — module 09 | Scan TCP connect séquentiel, états de ports, plages et tests simulés | [Résumé du scan](./Résumer/RESUME-SCAN-2026-10-13.md) |
 | 14 octobre 2026 | Concurrence et performance — module 10 | Threads, asyncio, limitation de débit, réessais et benchmark | [Résumé performance](./Résumer/RESUME-SCAN-CONCURRENCE-2026-10-14.md) |
+| 16 octobre 2026 | Identification de services — module 11 | Bannières, sondes en lecture, signatures HTTP/Redis/SSH et tests simulés | [Résumé services](./Résumer/RESUME-SERVICES-2026-10-16.md) |
+| 19 octobre 2026 | Fingerprinting web — module 12 | Signaux HTTP, cookies, HTML, favicon mmh3, CDN/WAF et enrichissement du scan | [Résumé fingerprinting](./Résumer/RESUME-WEB-FINGERPRINT-2026-10-19.md) |
 
 ## Progression pédagogique sur deux semaines
 
@@ -132,3 +134,32 @@ travail peuvent être confirmés.
   attentes réseau.
 - **Détail :** [résumé concurrence](./Résumer/RESUME-SCAN-CONCURRENCE-2026-10-14.md)
   et [guide des commandes](./Résumer/RESUME-SCAN-CONCURRENCE-COMMANDES-2026-10-14.md).
+
+### 16 octobre — détection de services
+
+- **Objectif :** identifier les protocoles et versions derrière les ports
+  ouverts, sans se fier au numéro de port seul.
+- **Travail réalisé :** lecture des bannières spontanées, sonde Redis `INFO
+  server` en lecture, signatures SSH/Redis/FTP-SMTP, détection HTTP via `HEAD`
+  et en-têtes `Server`, `X-Powered-By` et `Set-Cookie`.
+- **Intégration :** `ScanResult.identify_services()` enrichit le résultat des
+  seuls ports ouverts ; `scan_host(..., identify_open_ports=True)` active cette
+  étape explicitement.
+- **Validation :** tests simulés sans trafic réseau ; test d'intégration
+  optionnel limité aux services Docker `web`, `web2` et `cache`.
+- **Détail :** [résumé services](./Résumer/RESUME-SERVICES-2026-10-16.md) et
+  [guide des commandes](./Résumer/RESUME-SERVICES-COMMANDES-2026-10-16.md).
+
+### 19 octobre — fingerprinting web
+
+- **Objectif :** étiqueter les technologies web d'après les indices exposés
+  dans les réponses HTTP, sans chercher à contourner les protections.
+- **Travail réalisé :** signatures d'en-têtes, cookies et HTML, hash favicon
+  mmh3 conforme à la convention Shodan, détection indicative de CDN/proxy et
+  intégration optionnelle aux services web ouverts du scan.
+- **Validation :** tests simulés pour les signaux, les fixtures favicon et
+  l'intégration `ScanResult`; vérification manuelle des hôtes web du labo.
+- **Limite :** le mini-catalogue favicon contient des valeurs de test
+  artificielles, pas des signatures de produits vérifiées.
+- **Détail :** [résumé fingerprinting](./Résumer/RESUME-WEB-FINGERPRINT-2026-10-19.md)
+  et [guide des commandes](./Résumer/RESUME-WEB-FINGERPRINT-COMMANDES-2026-10-19.md).

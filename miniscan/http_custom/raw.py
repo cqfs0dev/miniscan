@@ -27,6 +27,4 @@ def http_head_raw(host: str, port: int = 80, path: str = "/", timeout: float = 3
 
 
 if __name__ == "__main__":
-    print(http_head_raw("maeevick.com"))
-    print(http_head_raw("www.maeevick.com"))
-    print(http_head_raw("maeevick.github.io"))
+    print(http_head_raw("web"))

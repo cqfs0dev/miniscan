@@ -4,6 +4,8 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 
 from miniscan.discovery.hosts import discover
+from miniscan.services.detect import ServiceInfo, identify
+from miniscan.web.fingerprint import FingerprintResult, fingerprint
 from net.tcp import PortState, probe_tcp
 
 TOP_WEB_PORTS = (80, 443, 8080, 8443, 8000, 8888, 3000, 5000)
@@ -16,10 +18,38 @@ DEFAULT_ASYNC_CONCURRENCY = 100
 class ScanResult:
     host: str
     ports: dict[int, PortState] = field(default_factory=dict)
+    services: dict[int, ServiceInfo] = field(default_factory=dict)
+    web_fingerprints: dict[int, FingerprintResult] = field(default_factory=dict)
 
     def open_ports(self) -> list[int]:
         """Return the open TCP ports in ascending order."""
         return sorted(port for port, state in self.ports.items() if state is PortState.OPEN)
+
+    def identify_services(self, timeout: float = 2.0) -> dict[int, ServiceInfo]:
+        """Identify only ports marked open and retain the findings on the result."""
+        for port in self.open_ports():
+            self.services[port] = identify(self.host, port, timeout=timeout)
+        return self.services
+
+    def fingerprint_web_services(self, timeout: float = 6.0) -> dict[int, FingerprintResult]:
+        """Fingerprint identified web services on open ports."""
+        web_service_names = {"http", "https", "nginx", "apache", "iis"}
+        for port in self.open_ports():
+            service = self.services.get(port)
+            if service is None:
+                continue
+            service_name = service["service"].casefold()
+            if port not in TOP_WEB_PORTS and service_name not in web_service_names:
+                continue
+            scheme = "https" if port in {443, 8443} or service_name == "https" else "http"
+            host = (
+                f"[{self.host}]"
+                if ":" in self.host and not self.host.startswith("[")
+                else self.host
+            )
+            url = f"{scheme}://{host}:{port}/"
+            self.web_fingerprints[port] = fingerprint(url, timeout=timeout)
+        return self.web_fingerprints
 
 
 def parse_ports(ports: str | Iterable[int]) -> list[int]:
@@ -96,6 +126,8 @@ def scan_host(
     concurrency: int = DEFAULT_ASYNC_CONCURRENCY,
     rate: float = DEFAULT_RATE,
     retries: int = 1,
+    identify_open_ports: bool = False,
+    fingerprint_web: bool = False,
 ) -> ScanResult:
     """Scan TCP ports in sequential, threaded, or asyncio mode."""
     ports_to_scan = parse_ports(ports)
@@ -141,7 +173,12 @@ def scan_host(
                 retries=retries,
             )
         )
-    return ScanResult(host=host, ports=results)
+    result = ScanResult(host=host, ports=results)
+    if identify_open_ports or fingerprint_web:
+        result.identify_services(timeout=timeout)
+    if fingerprint_web:
+        result.fingerprint_web_services()
+    return result
 
 
 def scan_hosts(
@@ -155,6 +192,8 @@ def scan_hosts(
     concurrency: int = DEFAULT_ASYNC_CONCURRENCY,
     rate: float = DEFAULT_RATE,
     retries: int = 1,
+    identify_open_ports: bool = False,
+    fingerprint_web: bool = False,
 ) -> list[ScanResult]:
     """Discover the supplied hosts, then scan ports on responsive targets."""
     ports_to_scan = parse_ports(ports)
@@ -171,6 +210,8 @@ def scan_hosts(
             concurrency=concurrency,
             rate=rate,
             retries=retries,
+            identify_open_ports=identify_open_ports,
+            fingerprint_web=fingerprint_web,
         )
         for host in live_hosts
     ]
@@ -178,4 +219,8 @@ def scan_hosts(
 
 if __name__ == "__main__":
     result = scan_host("web", ports=(22, 80, 443, 8080, 81))
-    print(result.host, "-> ports ouverts :", result.open_ports())
+    result.identify_services()
+    for port in sorted(result.ports):
+        service = result.services.get(port)
+        suffix = f" ({service['service']} {service['version'] or ''})" if service else ""
+        print(f"{result.host}:{port} {result.ports[port].value}{suffix}")

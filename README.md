@@ -45,6 +45,10 @@ pip install -e ".[dev]"
   [guide des commandes](./R%C3%A9sumer/RESUME-SCAN-COMMANDES-2026-10-13.md).
 - [Résumé concurrence et performance du 14 octobre](./R%C3%A9sumer/RESUME-SCAN-CONCURRENCE-2026-10-14.md)
   et [guide des commandes](./R%C3%A9sumer/RESUME-SCAN-CONCURRENCE-COMMANDES-2026-10-14.md).
+- [Résumé détection de services du 16 octobre](./R%C3%A9sumer/RESUME-SERVICES-2026-10-16.md)
+  et [guide des commandes](./R%C3%A9sumer/RESUME-SERVICES-COMMANDES-2026-10-16.md).
+- [Résumé fingerprinting web du 19 octobre](./R%C3%A9sumer/RESUME-WEB-FINGERPRINT-2026-10-19.md)
+  et [guide des commandes](./R%C3%A9sumer/RESUME-WEB-FINGERPRINT-COMMANDES-2026-10-19.md).
 - [Démonstration miniscan — découverte d'hôtes](./DEMO%20mini%20scan.md) :
   scénario complet, commandes et résultats constatés, complété par les scans
   séquentiel et concurrents.
