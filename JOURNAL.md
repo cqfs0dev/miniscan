@@ -17,6 +17,9 @@ comptes rendus disponibles.
 | 14 octobre 2026 | Concurrence et performance — module 10 | Threads, asyncio, limitation de débit, réessais et benchmark | [Résumé performance](./Résumer/RESUME-SCAN-CONCURRENCE-2026-10-14.md) |
 | 16 octobre 2026 | Identification de services — module 11 | Bannières, sondes en lecture, signatures HTTP/Redis/SSH et tests simulés | [Résumé services](./Résumer/RESUME-SERVICES-2026-10-16.md) |
 | 19 octobre 2026 | Fingerprinting web — module 12 | Signaux HTTP, cookies, HTML, favicon mmh3, CDN/WAF et enrichissement du scan | [Résumé fingerprinting](./Résumer/RESUME-WEB-FINGERPRINT-2026-10-19.md) |
+| 20 octobre 2026 | Inventaire de contenu web — module 13 | Wordlists, soft-404, extensions, débit borné et récursion à un niveau | [Résumé contenu web](./Résumer/RESUME-CONTENU-WEB-2026-10-20.md) |
+| 21 octobre 2026 | Sous-domaines et virtual hosts — module 14 | Résolution de wordlist, filtre wildcard, comparaison d'en-têtes Host | [Résumé module 14](./Résumer/RESUME-SOUS-DOMAINES-VHOSTS-2026-10-21.md) |
+| 21 octobre 2026 | Détection et orchestration — module 15 | Templates GET, rapports JSON, CLI bornée au labo et notification optionnelle | [Résumé module 15](./Résumer/RESUME-ORCHESTRATION-DETECTION-2026-10-21.md) |
 
 ## Progression pédagogique sur deux semaines
 
@@ -163,3 +166,51 @@ travail peuvent être confirmés.
   artificielles, pas des signatures de produits vérifiées.
 - **Détail :** [résumé fingerprinting](./Résumer/RESUME-WEB-FINGERPRINT-2026-10-19.md)
   et [guide des commandes](./Résumer/RESUME-WEB-FINGERPRINT-COMMANDES-2026-10-19.md).
+
+### 20 octobre — inventaire de contenu web
+
+- **Objectif :** identifier des chemins probables dans le labo sans télécharger
+  ni exploiter les ressources.
+- **Travail réalisé :** chargement d'une wordlist, calibration soft-404,
+  détection des codes intéressants et des redirections, extensions configurées,
+  débit partagé et concurrence bornée ; récursion optionnelle à un seul niveau.
+- **Validation :** `21 passed, 1 skipped` en tests unitaires ; test live limité
+  à `web` réussi. Les essais ont trouvé `/admin/` (200), `/backup/` (403) et
+  d'autres réponses du site. L'essai récursif a produit 9 résultats avec 909
+  requêtes, sans dépasser la limite de configuration de 5 000.
+- **Limite :** 403 signifie que l'accès est refusé ; la calibration code/taille
+  est une heuristique et les résultats dépendent de la wordlist.
+- **Détail :** [résumé contenu web](./Résumer/RESUME-CONTENU-WEB-2026-10-20.md)
+  et [guide des commandes](./Résumer/RESUME-CONTENU-WEB-COMMANDES-2026-10-20.md).
+
+### 21 octobre — sous-domaines et virtual hosts
+
+- **Objectif :** comparer une wordlist DNS à une zone contrôlée et relever
+  d'éventuels virtual hosts distincts sans sortir du réseau du labo.
+- **Travail réalisé :** résolution A avec détection wildcard, ajout optionnel
+  des noms Certificate Transparency, comparaison HTTP par variations de
+  l'en-tête `Host`, wordlists et nombre de candidats bornés.
+- **Validation :** les réponses du DNS `labo.test` ont révélé sept noms de la
+  wordlist. Le serveur HTTP factice n'a pas produit de virtual host différent.
+  Les opérations actives sont limitées au labo.
+- **Limite :** le code, la taille et le hash de réponse constituent une
+  heuristique ; une page par défaut partagée ne permet pas de conclure qu'aucun
+  vhost n'existe.
+- **Détail :** [résumé module 14](./Résumer/RESUME-SOUS-DOMAINES-VHOSTS-2026-10-21.md)
+  et [guide des commandes](./Résumer/RESUME-SOUS-DOMAINES-VHOSTS-COMMANDES-2026-10-21.md).
+
+### 21 octobre — détection et orchestration CLI
+
+- **Objectif :** relier les étapes existantes dans une commande d'analyse
+  reproductible et produire des résultats lisibles et structurés.
+- **Travail réalisé :** moteur YAML en GET uniquement, rapports JSON et
+  résumés texte, scan combiné CLI, notification Discord opt-in limitée au
+  résumé. Les cibles CLI restent confinées au labo ; la reconnaissance
+  passive externe est omise pour ces cibles locales.
+- **Validation :** le scan de `web:80` a produit un rapport JSON avec nginx,
+  fingerprint web et chemins du labo. La suite complète a passé `133 tests`,
+  avec 5 tests opt-in ignorés.
+- **Limite :** le template `.git/HEAD` constate une réponse et ne tente pas
+  d'accéder à d'autres chemins ni d'exploiter le dépôt.
+- **Détail :** [résumé module 15](./Résumer/RESUME-ORCHESTRATION-DETECTION-2026-10-21.md)
+  et [guide des commandes](./Résumer/RESUME-ORCHESTRATION-DETECTION-COMMANDES-2026-10-21.md).

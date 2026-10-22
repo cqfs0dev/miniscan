@@ -49,9 +49,15 @@ pip install -e ".[dev]"
   et [guide des commandes](./R%C3%A9sumer/RESUME-SERVICES-COMMANDES-2026-10-16.md).
 - [Résumé fingerprinting web du 19 octobre](./R%C3%A9sumer/RESUME-WEB-FINGERPRINT-2026-10-19.md)
   et [guide des commandes](./R%C3%A9sumer/RESUME-WEB-FINGERPRINT-COMMANDES-2026-10-19.md).
+- [Résumé de l'inventaire de contenu web du 20 octobre](./R%C3%A9sumer/RESUME-CONTENU-WEB-2026-10-20.md)
+  et [guide des commandes](./R%C3%A9sumer/RESUME-CONTENU-WEB-COMMANDES-2026-10-20.md).
+- [Résumé du module 14 — sous-domaines et virtual hosts](./R%C3%A9sumer/RESUME-SOUS-DOMAINES-VHOSTS-2026-10-21.md)
+  et [guide des commandes](./R%C3%A9sumer/RESUME-SOUS-DOMAINES-VHOSTS-COMMANDES-2026-10-21.md).
+- [Résumé du module 15 — détection et orchestration](./R%C3%A9sumer/RESUME-ORCHESTRATION-DETECTION-2026-10-21.md)
+  et [guide des commandes](./R%C3%A9sumer/RESUME-ORCHESTRATION-DETECTION-COMMANDES-2026-10-21.md).
 - [Démonstration miniscan — découverte d'hôtes](./DEMO%20mini%20scan.md) :
   scénario complet, commandes et résultats constatés, complété par les scans
-  séquentiel et concurrents.
+  séquentiel et concurrents, ainsi que les modules web 13 à 15.
 
 ## Utilisation et statut
 

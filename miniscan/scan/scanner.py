@@ -3,7 +3,7 @@ import random
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 
-from miniscan.discovery.hosts import discover
+from miniscan.resolve.discovery.hosts import discover
 from miniscan.services.detect import ServiceInfo, identify
 from miniscan.web.fingerprint import FingerprintResult, fingerprint
 from net.tcp import PortState, probe_tcp

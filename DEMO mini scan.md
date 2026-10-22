@@ -461,7 +461,81 @@ mypy passent. Les trois hashes contenus dans
 `miniscan/web/favicon_signatures.json` sont des fixtures artificielles, pas
 des empreintes vérifiées de favicons de CMS.
 
-## 13. Fin de démonstration
+## 13. Inventaire de contenu web — module 13
+
+L'inventaire utilise la wordlist du dépôt, compare les réponses aux
+soft-404, limite le débit à 20 requêtes/s et ne suit pas les redirections.
+Le premier lancement reste sans récursion :
+
+```bash
+python -m miniscan.web.content
+```
+
+Le labo a notamment renvoyé `/admin/` en 200 et `/backup/` en 403. Les chemins
+sans barre oblique redirigent vers la forme canonique ; `/robots.txt` indique
+également `/admin/` et `/backup/`. Les réponses 403 sont notées comme accès
+refusé, sans tentative de contournement.
+
+La récursion se teste explicitement, en restant limitée à un niveau et à dix
+répertoires au plus :
+
+```bash
+python - <<'PY'
+from pathlib import Path
+from miniscan.web.content import discover_content, load_wordlist
+
+words = load_wordlist(str(Path("wordlists/common-mini.txt")))
+hits = discover_content(
+    "http://web/",
+    words,
+    extensions=("", ".bak", ".php"),
+    rate=20,
+    max_workers=5,
+    recursive=True,
+)
+for hit in hits:
+    print(hit)
+PY
+```
+
+Essai observé dans le labo : 9 résultats et 909 requêtes HTTP, calibration
+comprise. Les tests unitaires font `21 passed, 1 skipped` ; le test live
+`MINISCAN_CONTENT_LIVE=1 python -m pytest -q tests/test_content.py -k content_discovery_finds_lab_directories_and_filters_random_path`
+fait `1 passed`. Ruff et mypy passent.
+
+## 14. Sous-domaines et virtual hosts — module 14
+
+Découvrir les enregistrements uniquement dans la zone DNS privée `labo.test`,
+puis comparer les en-têtes `Host` contre le service HTTP local :
+
+```bash
+python -m miniscan.web.subdomains
+python -m miniscan.web.vhosts
+```
+
+Le DNS autoritaire du labo a renvoyé `www`, `api`, `staging`, `dev`, `admin`,
+`ns1` et `vpn`. Le site `web` ne différencie pas les virtual hosts testés :
+une sortie vide est attendue. Les tests unitaires ciblés couvrent aussi le
+filtrage wildcard et les différences de réponse.
+
+## 15. Détection et rapport CLI — module 15
+
+Lancer le pipeline restreint au serveur local `web` :
+
+```bash
+python -m miniscan.cli scan --target web --web --ports 80 --rate 20 --timeout 0.5 --report /tmp/miniscan-module15.json
+python -m miniscan.detect.engine
+```
+
+Le rapport observé identifie le port 80, nginx 1.27.5 et les chemins trouvés
+dans le labo. Le template de détection ne correspond pas à ce site factice.
+Discord est désactivé tant qu'un webhook n'est pas explicitement configuré.
+La suite complète : `133 passed, 5 skipped`.
+
+Pour exécuter le lint et le contrôle de types des modules 14 et 15, utiliser
+les commandes des guides correspondants dans `Résumer/`.
+
+## 16. Fin de démonstration
 
 Sortir du conteneur, puis arrêter les services depuis WSL :
 
